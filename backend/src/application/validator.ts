@@ -77,15 +77,26 @@ const validateCV = (cv: any) => {
     }
 };
 
+const validateId = (id: any) => {
+    const parsedId = Number(id);
+    if (!isFinite(parsedId) || Math.floor(parsedId) !== parsedId || parsedId <= 0) {
+        throw new Error('Invalid id');
+    }
+};
+
 export const validateCandidateData = (data: any) => {
-    if (data.id) {
-        // If id is provided, we are editing an existing candidate, so fields are not mandatory
-        return;
+    // If id is provided, we are editing an existing candidate, so fields are not mandatory.
+    // Whatever IS provided still gets validated.
+    const isEdit = data.id !== undefined && data.id !== null;
+
+    if (isEdit) {
+        validateId(data.id);
     }
 
-    validateName(data.firstName); 
-    validateName(data.lastName); 
-    validateEmail(data.email);
+    if (!isEdit || data.firstName !== undefined) validateName(data.firstName);
+    if (!isEdit || data.lastName !== undefined) validateName(data.lastName);
+    if (!isEdit || data.email !== undefined) validateEmail(data.email);
+
     validatePhone(data.phone);
     validateAddress(data.address);
 
