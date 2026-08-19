@@ -26,3 +26,7 @@ yarn-error.log*
 .vscode
 
 # .env
+
+# mutation testing
+**/.stryker-tmp
+**/reports/mutation
